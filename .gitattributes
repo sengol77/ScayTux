@@ -1,0 +1,5 @@
+# Fins de ligne : Linux pour les scripts .sh et .py, Windows pour les .bat
+# (évite l erreur « dy n est pas reconnu » de START_WINDOWS.bat)
+*.sh  text eol=lf
+*.py  text eol=lf
+*.bat text eol=crlf

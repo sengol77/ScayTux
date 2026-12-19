@@ -10,6 +10,9 @@ Cette copie (fork) de [ScayTux](https://github.com/Scayar/ScayTux), par Scayar, 
 - `src/main/java/com/kowalski7cc/jtuxdriver/Command.java` : ordres de rotation avec vitesse.
 - `src/main/java/com/kowalski7cc/jtuxdriver/cli/ServeurTux.java` (nouveau) : connexion permanente au poisson, pour des mouvements sans retard.
 - `Tux-Commande.ps1` et `Lancer Tux.bat` (nouveaux) : la télécommande en français pour Windows.
+- `linux/` (nouveau) : la même télécommande pour Linux (Debian 13 / Emmabuntüs), en Python, avec une voix française naturelle (Piper) et un installateur. Voir [LISEZ-MOI-LINUX.md](LISEZ-MOI-LINUX.md).
+- `studio/` et `choregraphies/` (nouveaux) : le studio d'Attitunes et les chorégraphies d'exemple.
+- `START_LINUX.sh` : Java installé par `default-jdk` (openjdk-11 n'existe plus dans Debian 13) et règle d'accès `hidraw` corrigée.
 
 ## Installation sous Windows
 
@@ -19,6 +22,19 @@ Cette copie (fork) de [ScayTux](https://github.com/Scayar/ScayTux), par Scayar, 
 4. Ensuite, double-cliquer sur **Lancer Tux.bat**.
 
 Le guide complet (batterie, branchements, son, studio d'Attitunes) est dans le dépôt [Tux-droid-revival](https://github.com/sengol77/Tux-droid-revival).
+
+## Installation sous Linux (Debian 13 / Emmabuntüs)
+
+```bash
+sudo apt install git
+git clone https://github.com/sengol77/ScayTux
+cd ScayTux
+bash linux/installer-linux.sh
+```
+
+La version Linux a, elle aussi, été écrite par Claude à ma demande, puis testée sur mon Tux sous Emmabuntüs.
+
+Puis double-cliquer sur **Tux Droid** (bureau ou menu). Détails, voix et dépannage : [LISEZ-MOI-LINUX.md](LISEZ-MOI-LINUX.md).
 
 ## Licence
 

@@ -59,7 +59,7 @@ MISSING_DEPS=""
 
 # Check Java
 if ! command -v java &> /dev/null; then
-    MISSING_DEPS="$MISSING_DEPS openjdk-11-jdk"
+    MISSING_DEPS="$MISSING_DEPS default-jdk"
     log_error "Java not found"
 else
     JAVA_VER=$(java -version 2>&1 | head -n 1)
@@ -139,7 +139,7 @@ else
         echo "$UDEV_RULE" | sudo tee "$UDEV_RULE_FILE" > /dev/null
         
         # Also add HID rule
-        echo 'KERNEL=="hidraw*", ATTR{idVendor}=="03eb", ATTR{idProduct}=="ff07", MODE="0666", GROUP="plugdev"' | sudo tee -a "$UDEV_RULE_FILE" > /dev/null
+        echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff07", MODE="0666", GROUP="plugdev"' | sudo tee -a "$UDEV_RULE_FILE" > /dev/null
         
         sudo udevadm control --reload-rules
         sudo udevadm trigger

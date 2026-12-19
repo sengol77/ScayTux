@@ -132,6 +132,19 @@ public class Command {
             public static byte[] stop() {
                 return Packet.of(TARGET_TUX, STOP);
             }
+
+            // Ajout : version complete de l'ordre de rotation, comme dans le
+            // firmware d'origine : spin_left(angle, pwm).
+            //  - quarts : nombre de quarts de tour (compte par la came)
+            //  - vitesse : puissance du moteur (1 = tres lent ... 5 = tres rapide)
+            // Les versions a un seul parametre ci-dessus envoient une vitesse de 0.
+            public static byte[] left(byte quarts, byte vitesse) {
+                return Packet.of(TARGET_TUX, LEFT, quarts, vitesse);
+            }
+
+            public static byte[] right(byte quarts, byte vitesse) {
+                return Packet.of(TARGET_TUX, RIGHT, quarts, vitesse);
+            }
         }
     }
 
